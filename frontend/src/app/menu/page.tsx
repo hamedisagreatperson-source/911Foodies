@@ -56,10 +56,12 @@ export default function MenuPage() {
   return (
     <div className="min-h-screen bg-surface-page">
       {/* Header */}
-      <div className="bg-brand-black py-8 border-b-4 border-brand-red halftone-bg-dense">
-        <div className="max-w-7xl mx-auto px-4">
-          <h1 className="font-display text-4xl sm:text-6xl text-brand-red tracking-wider text-center mb-2">
-            OUR MENU
+      <div className="bg-brand-black py-8 border-b-4 border-brand-red relative overflow-hidden">
+        <div className="absolute inset-0 animated-dots-bg opacity-30" />
+        <div className="absolute inset-0 overlay-starburst opacity-40" />
+        <div className="relative max-w-7xl mx-auto px-4">
+          <h1 className="font-display text-4xl sm:text-6xl tracking-wider text-center mb-2">
+            <span className="text-gradient-fire">OUR MENU</span>
           </h1>
           <p className="font-arabic text-lg text-gray-400 text-center" dir="rtl">قائمة الطعام</p>
         </div>
@@ -115,10 +117,10 @@ export default function MenuPage() {
                 </h3>
                 <div className="space-y-2">
                   {[
-                    { key: 'spicy' as const, icon: Flame, label: 'Spicy', color: 'text-brand-red' },
-                    { key: 'vegetarian' as const, icon: Leaf, label: 'Vegetarian', color: 'text-green-600' },
-                    { key: 'isNew' as const, icon: Sparkles, label: 'New', color: 'text-brand-yellow' },
-                    { key: 'featured' as const, icon: Star, label: 'Featured', color: 'text-brand-red' },
+                    { key: 'spicy' as const, icon: Flame, label: 'Spicy', color: 'text-brand-orange' },
+                    { key: 'vegetarian' as const, icon: Leaf, label: 'Vegetarian', color: 'text-brand-green' },
+                    { key: 'isNew' as const, icon: Sparkles, label: 'New', color: 'text-brand-purple' },
+                    { key: 'featured' as const, icon: Star, label: 'Featured', color: 'text-brand-yellow' },
                   ].map(f => (
                     <button
                       key={f.key}
@@ -224,7 +226,7 @@ export default function MenuPage() {
               <span className="font-display text-2xl text-brand-yellow">{cartTotal} DZD</span>
               <a
                 href="/cart"
-                className="font-display text-lg px-6 py-2 bg-brand-red text-white border-2 border-white rounded shadow-comic hover:shadow-comic-hover transition-all tracking-wider"
+                className="btn-comic btn-comic-red text-lg px-6 py-2 border-white tracking-wider"
               >
                 CHECKOUT
               </a>
